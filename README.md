@@ -1,43 +1,66 @@
 # OpenFund
 
-OpenFund is a small, offline-first Android app for tracking **simulated savings goals**.
+OpenFund is an offline-first Android app for tracking **simulated savings goals**.
 
-Create a goal, record an amount you have set aside, and watch its progress. When the saved amount reaches the target, OpenFund marks the goal as completed. Completed goals can be archived and restored.
+Create a goal, record an amount, and follow its progress. When the saved amount reaches the target, OpenFund marks the goal as completed. Goals can be archived and restored.
 
-> **Important:** OpenFund is a personal savings tracker only. It does not hold, transfer, verify, or manage real money, and it does not connect to banks or payment services.
+> **Important:** OpenFund is a personal savings tracker. It does not hold, transfer, verify, or manage real money, and it does not connect to banks or payment services.
 
 ## Features
 
 - Create savings goals with a name and target amount.
-- Record deposits using euros (EUR) in the Portuguese locale or Brazilian reais (BRL) in the Brazilian locale.
-- View saved amounts and progress bars.
-- Get a completion status when a goal reaches its target.
-- Archive completed goals and restore them later.
-- Keep goal data locally on the device using Android SharedPreferences.
-- Use the app without an account or a backend server.
+- Record deposits in EUR (Portuguese locale) or BRL (Brazilian locale).
+- View saved amounts and progress.
+- Mark goals as completed when the target is reached.
+- Archive and restore goals.
+- Store goal data locally on the device.
+- Use the core app without an account or backend.
 
 ## Technology
 
 - Kotlin
 - Native Android UI with Jetpack Compose and Material 3
-- Local persistence with SharedPreferences
+- Local persistence with Android SharedPreferences
 
-## Requirements
+## Project structure
 
-- Android Studio or an Android-compatible Gradle environment
-- JDK 21
-- Android SDK platform 37
-- Android device or emulator running Android 8.0 (API 26) or newer
+```
+OpenFund/
+├── app/
+│   ├── build.gradle.kts
+│   └── src/
+│       └── main/
+│           ├── AndroidManifest.xml
+│           ├── java/com/afonsomiguelito/openfund/
+│           └── res/
+├── .github/
+├── AUTHORS.md
+├── CONTRIBUTING.md
+├── LICENSE
+└── README.md
+```
 
-## Build
+## Original creator
 
-From the project root:
+**OpenFund was originally created by [afonsomiguelito13-collab](https://github.com/afonsomiguelito13-collab).**
+
+The original creator must continue to be credited when this project or substantial portions of its source are redistributed. Contributors may add their names to [AUTHORS.md](AUTHORS.md), but contributions do not change who originally created OpenFund.
+
+## Contributing
+
+Contributions, bug fixes, improvements, and independent forks are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) before submitting changes.
+
+You may modify and redistribute the project under the MIT License. Keep the original copyright and license notices in copies or substantial portions of the software. A modified fork should clearly identify itself as a derivative and must not falsely claim to be the original OpenFund project.
+
+## Requirements and build
+
+The Android project build configuration and exact SDK requirements are defined in the Gradle files. From the project root, build a debug APK with:
 
 ```bash
 gradle assembleDebug --no-configuration-cache
 ```
 
-The debug APK is generated at:
+The APK is generated at:
 
 ```
 app/build/outputs/apk/debug/app-debug.apk
@@ -45,14 +68,8 @@ app/build/outputs/apk/debug/app-debug.apk
 
 ## Privacy and data
 
-Goal information is stored locally on the device. The app does not require an account or a remote database. Uninstalling the app or clearing its storage can delete locally saved goals. Opening the project's GitHub page uses an external browser and requires an internet connection.
-
-See the in-app Privacy screen for the app's privacy summary.
-
-## Project status
-
-OpenFund is an independent project under development. Features, interface details, and build requirements may change.
+Goal information is stored locally on the device. Clearing app storage or uninstalling the app can delete locally saved goals. Opening external links, such as the project GitHub page, uses the device's browser and requires an internet connection.
 
 ## License
 
-This project is licensed under the MIT License. See [LICENSE](LICENSE).
+OpenFund is licensed under the MIT License. See [LICENSE](LICENSE).
